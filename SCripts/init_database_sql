@@ -1,0 +1,37 @@
+/*
+=============================================================
+Création de la Base de Données et des Schémas
+=============================================================
+Objectif du script :
+    Ce script initialise une base de données nommée 'DataWarehouse'. 
+    Si elle existe déjà, elle est supprimée et recréée. 
+    Il configure également trois schémas : 'bronze', 'silver', et 'gold'.
+
+AVERTISSEMENT :
+    L'exécution de ce script supprimera intégralement la base 'DataWarehouse' 
+    ainsi que toutes ses données. Assurez-vous d'avoir une sauvegarde 
+    avant de procéder.
+*/
+
+USE master;
+GO
+
+-- Drop and recreate the 'DataWarehouse' database
+IF EXISTS (SELECT 1 FROM sys.databases WHERE name = 'DataWarehouse')
+BEGIN
+    ALTER DATABASE DataWarehouse SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    DROP DATABASE DataWarehouse;
+END;
+GO
+
+-- Create the 'DataWarehouse' database
+CREATE DATABASE DataWarehouse ;
+
+USE DataWarehouse;
+GO
+-- Create Schemas
+CREATE SCHEMA bronze ;
+GO
+CREATE SCHEMA silver ;
+GO
+CREATE SCHEMA gold ;
