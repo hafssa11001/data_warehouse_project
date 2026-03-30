@@ -1,43 +1,50 @@
 # data_warehouse_project
-📌 Project Overview
+
+## 🚀 Exigences du Projet
+
+### Construction du Data Warehouse (Ingénierie des Données)
+
+#### Objectif
+Développer un entrepôt de données moderne avec SQL Server pour consolider les données de ventes, permettant la production de rapports analytiques et une prise de décision éclairée.
+
+#### Spécifications
+- **Sources de données** : Importation des données depuis deux systèmes sources (ERP et CRM) fournis sous forme de fichiers CSV.
+- **Qualité des données** : Nettoyage et résolution des problèmes de qualité des données avant l'analyse.
+- **Intégration** : Fusion des deux sources dans un modèle de données unique et convivial, conçu pour les requêtes analytiques.
+- **Périmètre** : Focus sur les données les plus récentes uniquement ; l'historisation des données n'est pas requise.
+- **Documentation** : Fournir une documentation claire du modèle de données pour les équipes métier et analytique.
+
+---
+
+## 📌 Aperçu du Projet
 Ce projet consiste en la conception et l'implémentation d'un Data Warehouse (DWH) moderne et scalable en utilisant SQL Server. L'objectif est de consolider des données provenant de deux systèmes sources différents (ERP et CRM) pour fournir une source de vérité unique ("Single Source of Truth") permettant une analyse décisionnelle avancée.
 
-🏗️ Architecture & Methodology
-Le projet suit l'Architecture Medallion, garantissant une séparation claire des préoccupations (SoC) et une traçabilité totale des données :
+## 🏗️ Architecture & Méthodologie
+Le projet suit l'**Architecture Medallion**, garantissant une séparation claire des préoccupations (SoC) et une traçabilité totale des données :
 
-Bronze Layer (Raw): Ingestion des données brutes depuis des fichiers CSV (ERP & CRM) via des processus de chargement "Full Load".
+- **Couche Bronze (Brute)** : Ingestion des données brutes depuis des fichiers CSV (ERP & CRM) via des processus de chargement complet ("Full Load").
+- **Couche Silver (Nettoyée)** : Nettoyage, normalisation et enrichissement des données pour garantir leur qualité et leur intégrité.
+- **Couche Gold (Raffinée)** : Modélisation dimensionnelle (Schéma en étoile) optimisée pour le reporting et la visualisation de données.
 
-Silver Layer (Cleansed): Nettoyage, normalisation et enrichissement des données pour garantir leur qualité et leur intégrité.
-
-Gold Layer (Curated): Modélisation dimensionnelle (Star Schema) optimisée pour le reporting et la visualisation de données.
-
-📋Project Specifications
+## 📋 Spécifications du Projet
 D'après l'analyse des besoins, le système respecte les contraintes suivantes :
 
-Data Sources : Importation de fichiers CSV depuis les systèmes ERP et CRM.
+- **Sources de données** : Importation de fichiers CSV depuis les systèmes ERP et CRM.
+- **Qualité des données** : Nettoyage et résolution des incohérences avant l'analyse.
+- **Intégration** : Fusion des sources dans un modèle de données unique et convivial.
+- **Périmètre** : Focus sur les données les plus récentes (pas d'historisation complexe requise pour cette phase).
+- **Documentation** : Documentation claire du modèle pour supporter les équipes métier et analytique.
 
-Data Quality : Nettoyage et résolution des incohérences avant l'analyse.
+## 🛠️ Stack Technique
 
-Integration : Fusion des sources dans un modèle de données unique et "user-friendly".
+| Outil                               | Utilisation                       |
+| Microsoft SQL Server (2025)         | Base de données                   |
+| SQL Server Management Studio (SSMS) | Gestion de la base de données     |
+| Git & GitHub                        | Contrôle de version               |
+| Notion                              | Gestion de projet (Méthode Agile) |
 
-Scope : Focus sur les données les plus récentes (pas d'historisation complexe requise pour cette phase).
-
-Documentation : Documentation claire du modèle pour supporter les équipes business et analytics.
-
-🛠️ Tech Stack
-Database: Microsoft SQL Server (2025)
-
-Management Tools: SQL Server Management Studio (SSMS)
-
-Version Control: Git & GitHub
-
-Project Management: Notion (Agile Methodology)
-
-🎯 Key Objectives
-Intégration de données multi-sources.
-
-Mise en place de processus ETL (Extract, Transform, Load).
-
-Modélisation de données (Data Modeling) orientée business.
-
-Garantie de la scalabilité et de la maintenabilité du système.
+## 🎯 Objectifs Clés
+- Intégration de données multi-sources.
+- Mise en place de processus ETL (Extraction, Transformation, Chargement).
+- Modélisation de données orientée métier.
+- Garantie de la scalabilité et de la maintenabilité du système.
