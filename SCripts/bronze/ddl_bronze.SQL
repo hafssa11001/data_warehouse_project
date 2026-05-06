@@ -1,24 +1,23 @@
 
 /*
 ==========================================================================================
-Stored Procedure: bronze.load_bronze
+Procédure stockée : bronze.load_bronze
 ==========================================================================================
-Purpose:
-Cette procédure stockée automatise le chargement des tables du schéma 'bronze' 
-à partir de fichiers CSV (CRM et ERP). Elle gère la troncature des tables, 
-l’insertion des données via BULK INSERT, et affiche des logs détaillés 
-(durée de chargement, messages de progression, erreurs éventuelles).
+But :
+Charger automatiquement les tables du schéma 'bronze' (CRM et ERP) 
+à partir de fichiers CSV via BULK INSERT.
 
-Usage:
-Exécuter la procédure avec : EXEC bronze.load_bronze;
-Les messages de suivi apparaîtront dans l’onglet "Messages" de SSMS.
+Fonctionnement :
+- Troncature des tables existantes
+- Insertion des données depuis les fichiers sources
+- Affichage des logs (durée de chargement, progression, erreurs)
 
-Structure:
-- CRM Tables: cust_info, prd_info, sales_details
-- ERP Tables: cust_az12, loc_a101, px_cat_g1v2
-- Gestion des erreurs via TRY/CATCH avec affichage du message, numéro et ligne.
+Tables concernées :
+- CRM : crm_cust_info, crm_prd_info, crm_sales_details
+- ERP : erp_cust_az12, erp_loc_a101, erp_px_cat_g1v2
 ==========================================================================================
 */
+
 
 
 CREATE OR ALTER PROCEDURE bronze.load_bronze AS
