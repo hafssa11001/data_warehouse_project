@@ -1,3 +1,14 @@
+/*
+==================================================================================================
+Script DDL : Création des tables Bronze
+==================================================================================================
+Objectif du script :
+    Ce script crée les tables dans le schéma 'bronze', en supprimant les tables
+    existantes si elles sont déjà présentes.
+    Exécutez ce script pour redéfinir la structure DDL des tables de la couche Bronze.
+==================================================================================================
+*/
+
 USE DataWarehouse;
 GO
 
